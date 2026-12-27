@@ -6,7 +6,7 @@
 > **Sapienza Università di Roma** — Facoltà di Matematica
 > **Autrice:** Aurora Di Giovanna · **Relatrice:** Dott.ssa Federica Baccini · **A.A.** 2025/2026
 
-[![GitHub Pages](https://img.shields.io/badge/Website-GitHub%20Pages-822433?style=for-the-badge&logo=github)](https://aury15.github.io/Segmentazione-di-immagini-e-analisi-geometrica-per-la-classificazione-di-lesioni-cutanee/)
+[![GitHub Pages](https://img.shields.io/badge/Website-GitHub%20Pages-0f766e?style=for-the-badge&logo=github)](https://aury15.github.io/Segmentazione-di-immagini-e-analisi-geometrica-per-la-classificazione-di-lesioni-cutanee/)
 [![Thesis PDF](https://img.shields.io/badge/Thesis-PDF%20(ITA)-1d4ed8?style=for-the-badge&logo=adobeacrobatreader)](thesis/Tesi_AuroraDiGiovanna.pdf)
 [![Dataset](https://img.shields.io/badge/Dataset-ISIC%202017-0f766e?style=for-the-badge)](https://challenge.isic-archive.com/landing/2017/)
 
