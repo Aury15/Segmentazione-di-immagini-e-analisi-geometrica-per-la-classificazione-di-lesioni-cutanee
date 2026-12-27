@@ -8,6 +8,8 @@
 
 [![GitHub Pages](https://img.shields.io/badge/Website-GitHub%20Pages-0f766e?style=for-the-badge&logo=github)](https://aury15.github.io/Segmentazione-di-immagini-e-analisi-geometrica-per-la-classificazione-di-lesioni-cutanee/)
 [![Thesis PDF](https://img.shields.io/badge/Thesis-PDF%20(ITA)-1d4ed8?style=for-the-badge&logo=adobeacrobatreader)](thesis/Tesi_AuroraDiGiovanna.pdf)
+[![Slides Discussione](https://img.shields.io/badge/Slides-Discussione%20(16)-0284c7?style=for-the-badge&logo=adobeacrobatreader)](slides/Presentazione_Discussione.pdf)
+[![Slides Proclamazione](https://img.shields.io/badge/Slides-Proclamazione%20(6)-0d9488?style=for-the-badge&logo=adobeacrobatreader)](slides/Presentazione_Proclamazione.pdf)
 [![Dataset](https://img.shields.io/badge/Dataset-ISIC%202017-0f766e?style=for-the-badge)](https://challenge.isic-archive.com/landing/2017/)
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
@@ -117,6 +119,9 @@ The work designs and validates an **interpretable Computer-Aided Diagnosis (CAD)
 │   └── mann_whitney_benigno_vs_melanoma.csv
 ├── results/
 │   └── figures/                         # Histograms, boxplots, confusion matrices
+├── slides/
+│   ├── Presentazione_Discussione.pdf    # Defense presentation slides (16 slides)
+│   └── Presentazione_Proclamazione.pdf  # Graduation ceremony slides (6 slides)
 ├── thesis/
 │   └── Tesi_AuroraDiGiovanna.pdf        # Complete thesis PDF
 └── requirements.txt
