@@ -460,6 +460,23 @@ th {
 .callout p { margin: 0; font-size: 0.92rem; color: var(--muted); }
 
 /* Code & BibTeX */
+.tech-card { margin-bottom: 20px; }
+.tech-card h3 { margin: 0 0 14px; font-size: 1.05rem; }
+.tech-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tech-pill {
+  display: inline-block;
+  font-size: 0.84rem;
+  padding: 7px 13px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.tech-pill strong { color: var(--sapienza-dark); }
 .code-list {
   list-style: none;
   padding: 0;
