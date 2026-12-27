@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large datasets & model weights (download ISIC 2017 separately)
+ISIC-2017_Training_Data/
+ISIC-2017_Training_Part1_GroundTruth/
+*.pth
+*.pt
+*.ckpt
+*.h5
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.fls
+*.fdb_latexmk
