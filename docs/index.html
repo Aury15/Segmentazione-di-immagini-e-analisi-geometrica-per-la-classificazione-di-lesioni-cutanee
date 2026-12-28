@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,39 +7,61 @@
   <meta name="description" content="Tesi di Laurea Triennale in Scienze Matematiche per l'Intelligenza Artificiale — Sapienza Università di Roma. Pipeline CAD interpretabile su ISIC 2017." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Sticky Top Navigation -->
+  <!-- Reading Progress Bar -->
+  <div class="progress-track" aria-hidden="true">
+    <div id="read-progress" class="progress-bar"></div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navigation -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand">
-        <span class="brand-dot"></span>
-        <span class="brand-text">Aurora Di Giovanna · <span data-i18n="nav.brandSub">Tesi Triennale</span></span>
+        <span class="brand-pulse" aria-hidden="true"></span>
+        <span class="brand-text">Aurora Di Giovanna <span class="brand-sep">·</span> <span class="brand-sub" data-i18n="nav.brandSub">Medical AI Thesis</span></span>
       </a>
+
       <nav class="nav-links" aria-label="Primary">
-        <a href="#overview" data-i18n="nav.overview">Sommario</a>
+        <a href="#overview" data-i18n="nav.overview">Pipeline</a>
         <a href="#segmentation" data-i18n="nav.segmentation">Segmentazione</a>
-        <a href="#features" data-i18n="nav.features">Analisi Geometrica</a>
-        <a href="#classification" data-i18n="nav.classification">Classificazione</a>
+        <a href="#features" data-i18n="nav.features">Analisi ABCD</a>
+        <a href="#classification" data-i18n="nav.classification">Risultati ML</a>
         <a href="#code" data-i18n="nav.code">Codice</a>
+        <a href="#author" data-i18n="nav.author">Autrice</a>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button id="btn-it" class="lang-btn active" type="button" data-lang="it">IT</button>
-        <button id="btn-en" class="lang-btn" type="button" data-lang="en">EN</button>
+
+      <div class="header-controls">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Chiaro / Scuro">
+          <span class="theme-icon-sun" aria-hidden="true">☀</span>
+          <span class="theme-icon-moon" aria-hidden="true">☾</span>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button id="btn-it" class="lang-btn active" type="button" data-lang="it">IT</button>
+          <button id="btn-en" class="lang-btn" type="button" data-lang="en">EN</button>
+        </div>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
+    <!-- Biomedical Hero Section -->
     <section class="hero">
-      <div class="container">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-blue" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-coral" aria-hidden="true"></div>
+
+      <div class="container hero-content">
         <div class="badge-row">
-          <span class="badge badge-primary">Sapienza Università di Roma</span>
-          <span class="badge" data-i18n="hero.degree">Scienze Matematiche per l'Intelligenza Artificiale · 2023–2026</span>
-          <span class="badge">ISIC 2017 · Explainable CAD</span>
+          <span class="badge badge-clinical">
+            <span class="status-dot"></span>
+            Sapienza Università di Roma
+          </span>
+          <span class="badge badge-ice" data-i18n="hero.degree">Scienze Matematiche per l'Intelligenza Artificiale · 2023–2026</span>
+          <span class="badge badge-coral">ISIC 2017 · Explainable CAD</span>
         </div>
 
         <h1 class="hero-title" data-i18n="hero.title">
@@ -49,7 +71,8 @@
           Una pipeline computazionale trasparente e interpretabile che traduce i criteri morfologici della regola clinica ABCD in descrittori matematici invarianti per il supporto alla diagnosi del melanoma.
         </p>
 
-        <div class="meta-grid">
+        <!-- Glass Meta Bar -->
+        <div class="meta-grid glass-card">
           <div class="meta-item">
             <span class="meta-label" data-i18n="hero.authorLabel">Autrice</span>
             <span class="meta-value">Aurora Di Giovanna</span>
@@ -68,6 +91,7 @@
           </div>
         </div>
 
+        <!-- Primary Action Row -->
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/Aury15/Segmentazione-di-immagini-e-analisi-geometrica-per-la-classificazione-di-lesioni-cutanee/blob/main/thesis/Tesi_AuroraDiGiovanna.pdf" target="_blank" rel="noopener">
             <span data-i18n="hero.ctaPdf">Scarica la Tesi (PDF)</span>
@@ -78,29 +102,30 @@
           <a class="btn btn-secondary" href="https://github.com/Aury15/Segmentazione-di-immagini-e-analisi-geometrica-per-la-classificazione-di-lesioni-cutanee/blob/main/slides/Presentazione_Proclamazione.pdf" target="_blank" rel="noopener">
             <span data-i18n="hero.ctaProclamazione">Slide Proclamazione</span>
           </a>
-          <a class="btn btn-secondary" href="https://github.com/Aury15/Segmentazione-di-immagini-e-analisi-geometrica-per-la-classificazione-di-lesioni-cutanee" target="_blank" rel="noopener">
+          <a class="btn btn-outline" href="https://github.com/Aury15/Segmentazione-di-immagini-e-analisi-geometrica-per-la-classificazione-di-lesioni-cutanee" target="_blank" rel="noopener">
             <span data-i18n="hero.ctaGithub">Repository GitHub</span>
-          </a>
-          <a class="btn btn-ghost" href="#classification">
-            <span data-i18n="hero.ctaResults">Esplora i Risultati ↓</span>
           </a>
         </div>
 
-        <!-- KPI Strip -->
+        <!-- Clinical KPI Strip -->
         <div class="kpi-grid">
-          <div class="kpi-card">
+          <div class="kpi-card glass-card reveal">
+            <div class="kpi-tag kpi-tag-ice" data-i18n="kpi.t1">Dataset Clinico</div>
             <div class="kpi-value">2,000</div>
             <div class="kpi-label" data-i18n="kpi.images">Immagini ISIC 2017 (1.626 Benigne · 374 Melanomi)</div>
           </div>
-          <div class="kpi-card">
+          <div class="kpi-card glass-card reveal">
+            <div class="kpi-tag kpi-tag-blue" data-i18n="kpi.t2">Separazione Globale</div>
             <div class="kpi-value">0.7088</div>
             <div class="kpi-label" data-i18n="kpi.auc">Miglior ROC-AUC (Regressione Logistica)</div>
           </div>
-          <div class="kpi-card">
+          <div class="kpi-card glass-card kpi-coral reveal">
+            <div class="kpi-tag kpi-tag-coral" data-i18n="kpi.t3">Sensibilità Melanoma</div>
             <div class="kpi-value">70.03%</div>
             <div class="kpi-label" data-i18n="kpi.recall">Massima Recall Melanoma (Decision Tree)</div>
           </div>
-          <div class="kpi-card">
+          <div class="kpi-card glass-card reveal">
+            <div class="kpi-tag kpi-tag-ice" data-i18n="kpi.t4">Validazione Statistica</div>
             <div class="kpi-value">p &lt; 10<sup>−10</sup></div>
             <div class="kpi-label" data-i18n="kpi.pvalue">Significatività Mann–Whitney (m, I<sub>a</sub>, Asimmetria)</div>
           </div>
@@ -108,10 +133,10 @@
       </div>
     </section>
 
-    <!-- Overview & Pipeline -->
+    <!-- 01 · Overview & Pipeline -->
     <section id="overview" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <span class="section-kicker" data-i18n="overview.kicker">01 · Sommario e Architettura</span>
           <h2 class="section-title" data-i18n="overview.title">Pipeline CAD Interpretabile</h2>
           <p class="section-lead" data-i18n="overview.lead">
@@ -120,29 +145,33 @@
         </div>
 
         <div class="pipeline-grid">
-          <div class="step-card">
+          <div class="step-card glass-card reveal">
             <div class="step-num">01</div>
             <h3 data-i18n="pipe.s1Title">Segmentazione</h3>
             <p data-i18n="pipe.s1Desc">Confronto tra SkinMamba (CNN + State Space Models) e GrabCut (GMM + Graph Cut) rispetto alle maschere Ground Truth ISIC 2017.</p>
           </div>
-          <div class="step-card">
+          <div class="step-card glass-card reveal">
             <div class="step-num">02</div>
             <h3 data-i18n="pipe.s2Title">Feature ABCD</h3>
             <p data-i18n="pipe.s2Desc">Estrazione di 6 indici morfologici: discostamento ellittico (m), irregolarità del bordo (I<sub>a</sub>–I<sub>d</sub>) e asimmetria XOR rotocompensata.</p>
           </div>
-          <div class="step-card">
+          <div class="step-card glass-card reveal">
             <div class="step-num">03</div>
             <h3 data-i18n="pipe.s3Title">Validazione Statistica</h3>
             <p data-i18n="pipe.s3Desc">Test non parametrico di Mann–Whitney U bilaterale (α = 0.05) per selezionare le sole feature con reale potere discriminante.</p>
           </div>
-          <div class="step-card">
+          <div class="step-card glass-card reveal">
             <div class="step-num">04</div>
             <h3 data-i18n="pipe.s4Title">Classificazione</h3>
             <p data-i18n="pipe.s4Desc">5 modelli supervisionati valutati in 5-Fold Stratified CV con StandardScaler in Pipeline e Class Weight 4:1 contro i falsi negativi.</p>
           </div>
         </div>
 
-        <div class="card abstract-card">
+        <div class="card glass-card abstract-card reveal">
+          <div class="clinical-legend">
+            <span class="legend-chip chip-benign"><span class="dot"></span> <span data-i18n="legend.benign">Benigno: 1.626 (81.3%)</span></span>
+            <span class="legend-chip chip-melanoma"><span class="dot"></span> <span data-i18n="legend.melanoma">Melanoma: 374 (18.7%)</span></span>
+          </div>
           <h3 data-i18n="overview.abstractTitle">Contesto Clinico e Obiettivo</h3>
           <p data-i18n="overview.abstractBody">
             Il melanoma cutaneo è la forma più aggressiva di neoplasia della pelle, ma se diagnosticato precocemente risulta altamente curabile. Questa tesi traduce i criteri morfologici della regola clinica ABCD in descrittori geometrici compatti, invarianti per rototraslazione e calcolabili in pochi millisecondi. L'approccio supera l'opacità delle reti neurali black-box, rendendo ogni predizione riconducibile a proprietà misurabili del contorno e dell'asimmetria lesionale.
@@ -151,22 +180,22 @@
       </div>
     </section>
 
-    <!-- Segmentation Section -->
+    <!-- 02 · Segmentation + Interactive Before/After Slider -->
     <section id="segmentation" class="section section-alt">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <span class="section-kicker" data-i18n="seg.kicker">02 · Segmentazione delle Lesioni</span>
           <h2 class="section-title" data-i18n="seg.title">SkinMamba vs GrabCut su ISIC 2017</h2>
           <p class="section-lead" data-i18n="seg.lead">
-            Analisi quantitativa (Dice Similarity Coefficient) e qualitativa in presenza di artefatti dermoscopici quali peli e vignettatura circolare.
+            Analisi quantitativa (Dice Similarity Coefficient) e ispezione interattiva Prima/Dopo tra immagine dermoscopica e maschera binaria.
           </p>
         </div>
 
         <div class="two-col">
-          <div class="card method-card">
+          <div class="card glass-card method-card reveal">
             <div class="method-header">
               <h3>SkinMamba</h3>
-              <span class="pill pill-good">DSC 87.83% (Benchmark)</span>
+              <span class="pill pill-ice">DSC 87.83% (Benchmark)</span>
             </div>
             <p data-i18n="seg.skinmambaDesc">
               Architettura ibrida encoder–decoder a 5 livelli basata su convoluzioni locali, blocchi Visual State Space (VSSB) a complessità lineare O(N) per le dipendenze a lungo raggio, Scale-Mixed Feed-Forward Layer (SMFFL) e Frequency Boundary Guided Module (FBGM) nel dominio della frequenza.
@@ -178,10 +207,10 @@
             </ul>
           </div>
 
-          <div class="card method-card">
+          <div class="card glass-card method-card reveal">
             <div class="method-header">
               <h3>GrabCut</h3>
-              <span class="pill pill-warn">DSC 78.5%</span>
+              <span class="pill pill-coral">DSC 78.5%</span>
             </div>
             <p data-i18n="seg.grabcutDesc">
               Algoritmo iterativo basato su teoria dei grafi (Min-Cut/Max-Flow) e modelli probabilistici del colore GMM a 5 componenti (65 parametri float64 per sfondo e primo piano), inizializzato automaticamente con bounding box al 10% di margine.
@@ -194,25 +223,41 @@
           </div>
         </div>
 
-        <div class="sample-showcase card">
-          <div class="sample-grid">
-            <figure>
-              <img src="assets/samples/ISIC_0000004.jpg" alt="Dermoscopic RGB sample ISIC_0000004" class="zoomable" />
-              <figcaption data-i18n="seg.sampleOrig">Immagine dermoscopica originale RGB (ISIC_0000004)</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/samples/ISIC_0000004_segmentation_grabcut.png" alt="GrabCut binary mask ISIC_0000004" class="zoomable" />
-              <figcaption data-i18n="seg.sampleMask">Maschera binaria estratta tramite GrabCut automatico</figcaption>
-            </figure>
+        <!-- Interactive Before / After Comparison Slider -->
+        <div class="card glass-card slider-card reveal">
+          <div class="slider-top">
+            <div>
+              <h3 data-i18n="seg.sliderTitle">Confronto Interattivo Prima / Dopo</h3>
+              <p class="slider-hint" data-i18n="seg.sliderHint">Trascina il cursore centrale per confrontare l'immagine dermoscopica originale RGB con la maschera binaria estratta.</p>
+            </div>
+            <div class="sample-pills" role="group" aria-label="Sample lesions">
+              <button class="sample-btn active" type="button" data-sample="ISIC_0000004">ISIC_0000004</button>
+              <button class="sample-btn" type="button" data-sample="ISIC_0000061">ISIC_0000061</button>
+              <button class="sample-btn" type="button" data-sample="ISIC_0000138">ISIC_0000138</button>
+              <button class="sample-btn" type="button" data-sample="ISIC_0002871">ISIC_0002871</button>
+            </div>
+          </div>
+
+          <div id="compare-stage" class="compare-stage">
+            <img id="compare-after" class="compare-img" src="assets/samples/ISIC_0000004_segmentation_grabcut.png" alt="Segmented Binary Mask" />
+            <div id="compare-before-wrap" class="compare-before-wrap">
+              <img id="compare-before" class="compare-img" src="assets/samples/ISIC_0000004.jpg" alt="Original Dermoscopic RGB Image" />
+            </div>
+            <div id="compare-divider" class="compare-divider" aria-hidden="true">
+              <div class="compare-handle">⇄</div>
+            </div>
+            <span class="compare-badge compare-badge-left" data-i18n="seg.badgeOrig">Dermoscopia RGB</span>
+            <span class="compare-badge compare-badge-right" data-i18n="seg.badgeMask">Maschera Binaria</span>
+            <input id="compare-range" class="compare-range" type="range" min="0" max="100" value="50" aria-label="Before and after segmentation slider" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Geometric Analysis & Statistical Validation -->
+    <!-- 03 · Geometric Analysis & Statistical Validation -->
     <section id="features" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <span class="section-kicker" data-i18n="feat.kicker">03 · Analisi Geometrica e Statistica</span>
           <h2 class="section-title" data-i18n="feat.title">Descrittori Morfologici e Test di Mann–Whitney U</h2>
           <p class="section-lead" data-i18n="feat.lead">
@@ -221,25 +266,24 @@
         </div>
 
         <div class="formula-grid">
-          <div class="formula-card">
+          <div class="formula-card glass-card reveal">
             <div class="formula-name" data-i18n="feat.f1Name">Discostamento Ellittico (m)</div>
             <div class="formula-math">m = √( (1/N) · Σ ((rᵢ − rₑₗₗ(αᵢ)) / rₑₗₗ(αᵢ))² )</div>
             <p data-i18n="feat.f1Desc">RMSRE in coordinate polari tra il contorno reale allineato e l'ellisse fittata ai minimi quadrati.</p>
           </div>
-          <div class="formula-card">
+          <div class="formula-card glass-card reveal">
             <div class="formula-name" data-i18n="feat.f2Name">Indici di Irregolarità (Iₐ–I_d)</div>
             <div class="formula-math">Iₐ = P/A · I_b = P/GD · I_c = P(1/SD − 1/GD) · I_d = GD − SD</div>
             <p data-i18n="feat.f2Desc">Indici di compattezza e frastagliatura del contorno basati su perimetro P, area A e diametri GD, SD (Garnavi et al.).</p>
           </div>
-          <div class="formula-card">
+          <div class="formula-card glass-card reveal">
             <div class="formula-name" data-i18n="feat.f3Name">Asimmetria XOR (%)</div>
             <div class="formula-math">Asym = ( Σ (Mᵣₒₜ ⊕ M_flip) / (2 · Aₜₒₜ) ) × 100</div>
             <p data-i18n="feat.f3Desc">Rotocompensazione lungo l'asse principale d'inerzia (momenti centrali μ₂₀, μ₀₂, μ₁₁) e differenza logica XOR.</p>
           </div>
         </div>
 
-        <!-- Combined Table 3.3 & 3.4 -->
-        <div class="table-wrap card">
+        <div class="table-wrap card glass-card reveal">
           <div class="table-caption" data-i18n="feat.tableCaption">
             Sintesi statistica globale (Tab. 3.3) e risultati del test di Mann–Whitney U bilaterale (Tab. 3.4, α = 0.05)
           </div>
@@ -262,8 +306,8 @@
                 <td class="mono">0.011</td>
                 <td class="mono">0.375</td>
                 <td class="mono">210,074.0</td>
-                <td class="mono"><strong>1.02 × 10<sup>−20</sup></strong></td>
-                <td><span class="pill pill-good" data-i18n="tbl.selected">Selezionata</span></td>
+                <td class="mono best-cell">1.02 × 10<sup>−20</sup></td>
+                <td><span class="pill pill-ice" data-i18n="tbl.selected">Selezionata</span></td>
               </tr>
               <tr class="row-highlight">
                 <td><strong>Irregolarità A (I<sub>a</sub>)</strong></td>
@@ -271,8 +315,8 @@
                 <td class="mono">0.0008</td>
                 <td class="mono">0.048</td>
                 <td class="mono">372,245.0</td>
-                <td class="mono"><strong>1.28 × 10<sup>−11</sup></strong></td>
-                <td><span class="pill pill-good" data-i18n="tbl.selected">Selezionata</span></td>
+                <td class="mono best-cell">1.28 × 10<sup>−11</sup></td>
+                <td><span class="pill pill-ice" data-i18n="tbl.selected">Selezionata</span></td>
               </tr>
               <tr class="row-highlight">
                 <td><strong>Asymmetry Index (%)</strong></td>
@@ -280,8 +324,8 @@
                 <td class="mono">1.43%</td>
                 <td class="mono">39.84%</td>
                 <td class="mono">237,851.0</td>
-                <td class="mono"><strong>4.86 × 10<sup>−11</sup></strong></td>
-                <td><span class="pill pill-good" data-i18n="tbl.selected">Selezionata</span></td>
+                <td class="mono best-cell">4.86 × 10<sup>−11</sup></td>
+                <td><span class="pill pill-ice" data-i18n="tbl.selected">Selezionata</span></td>
               </tr>
               <tr>
                 <td>Irregolarità B (I<sub>b</sub>)</td>
@@ -316,15 +360,15 @@
 
         <!-- Visual Gallery -->
         <div class="gallery-grid">
-          <figure class="card fig-card">
+          <figure class="card glass-card fig-card reveal">
             <img src="assets/dataset_distribution.png" alt="ISIC 2017 Class Distribution" class="zoomable" />
             <figcaption data-i18n="fig.dataset">Distribuzione delle classi cliniche (Nevi 1.372, Melanomi 374, Cheratosi 254) e suddivisione binaria 81,3% vs 18,7%.</figcaption>
           </figure>
-          <figure class="card fig-card">
+          <figure class="card glass-card fig-card reveal">
             <img src="assets/feature_histograms.png" alt="Feature Distribution Histograms" class="zoomable" />
             <figcaption data-i18n="fig.hist">Istogrammi di distribuzione delle 6 feature geometriche condizionati alla diagnosi clinica.</figcaption>
           </figure>
-          <figure class="card fig-card fig-wide">
+          <figure class="card glass-card fig-card fig-wide reveal">
             <img src="assets/feature_boxplots.png" alt="Feature Boxplots Benign vs Melanoma" class="zoomable" />
             <figcaption data-i18n="fig.box">Diagrammi scatola e baffi (boxplot) degli indici geometrici tra lesioni benigne e melanomi.</figcaption>
           </figure>
@@ -332,27 +376,58 @@
       </div>
     </section>
 
-    <!-- Classification Results -->
+    <!-- 04 · Interactive Classification Dashboard & Tables -->
     <section id="classification" class="section section-alt">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <span class="section-kicker" data-i18n="clf.kicker">04 · Classificazione Supervisionata</span>
-          <h2 class="section-title" data-i18n="clf.title">Confronto dei 5 Modelli di Machine Learning</h2>
+          <h2 class="section-title" data-i18n="clf.title">Confronto Interattivo dei 5 Modelli ML</h2>
           <p class="section-lead" data-i18n="clf.lead">
             Validazione in 5-Fold Stratified Cross-Validation sulle 3 feature selezionate (m, I<sub>a</sub>, Asymmetry Index) con StandardScaler in Pipeline e Class Weight {0: 1, 1: 4}.
           </p>
         </div>
 
+        <!-- Interactive Chart.js Panel -->
+        <div class="charts-grid reveal">
+          <div class="card glass-card chart-card">
+            <div class="chart-head">
+              <div>
+                <h3 data-i18n="chart.barTitle">Confronto Prestazioni dei Modelli</h3>
+                <p class="chart-sub" data-i18n="chart.barSub">ROC-AUC, Recall Melanoma (corallo) e Accuracy globale</p>
+              </div>
+              <div class="chart-mode" role="group">
+                <button class="mini-btn active" type="button" data-chart-mode="clinical" data-i18n="chart.mClinical">Clinico</button>
+                <button class="mini-btn" type="button" data-chart-mode="f1" data-i18n="chart.mF1">F1-Score</button>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="models-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="card glass-card chart-card chart-card-narrow">
+            <div class="chart-head">
+              <div>
+                <h3 data-i18n="chart.fnTitle">Falsi Negativi vs Veri Positivi</h3>
+                <p class="chart-sub" data-i18n="chart.fnSub">Su 374 melanomi totali (meno FN = screening più sicuro)</p>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="fn-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
         <!-- Tabs -->
-        <div class="tabs" role="tablist">
+        <div class="tabs reveal" role="tablist">
           <button class="tab-btn active" type="button" data-tab="tab-perclass" data-i18n="clf.tab1">Metriche per Classe (Tab. 4.1)</button>
           <button class="tab-btn" type="button" data-tab="tab-agg" data-i18n="clf.tab2">Medie Weighted vs Macro (Tab. 4.2)</button>
           <button class="tab-btn" type="button" data-tab="tab-cm" data-i18n="clf.tab3">Matrici di Confusione (Fig. 4.1–4.5)</button>
         </div>
 
-        <!-- Tab 1: Per-class metrics -->
+        <!-- Tab 1 -->
         <div id="tab-perclass" class="tab-panel active">
-          <div class="table-wrap card">
+          <div class="table-wrap card glass-card">
             <table>
               <thead>
                 <tr>
@@ -376,9 +451,9 @@
                   <td rowspan="2" class="mono">0.6663</td>
                 </tr>
                 <tr class="row-mel">
-                  <td>Melanoma</td>
+                  <td><span class="mel-dot"></span>Melanoma</td>
                   <td class="mono">27.70%</td>
-                  <td class="mono best-cell">70.03%</td>
+                  <td class="mono best-coral">70.03%</td>
                   <td class="mono">0.395</td>
                 </tr>
 
@@ -392,7 +467,7 @@
                   <td rowspan="2" class="mono best-cell">0.7088</td>
                 </tr>
                 <tr class="row-highlight row-mel">
-                  <td>Melanoma</td>
+                  <td><span class="mel-dot"></span>Melanoma</td>
                   <td class="mono best-cell">31.43%</td>
                   <td class="mono">55.09%</td>
                   <td class="mono best-cell">0.400</td>
@@ -408,7 +483,7 @@
                   <td rowspan="2" class="mono">0.6802</td>
                 </tr>
                 <tr class="row-mel">
-                  <td>Melanoma</td>
+                  <td><span class="mel-dot"></span>Melanoma</td>
                   <td class="mono">29.56%</td>
                   <td class="mono">53.76%</td>
                   <td class="mono">0.381</td>
@@ -424,7 +499,7 @@
                   <td rowspan="2" class="mono">0.6318</td>
                 </tr>
                 <tr class="row-mel">
-                  <td>Melanoma</td>
+                  <td><span class="mel-dot"></span>Melanoma</td>
                   <td class="mono">29.03%</td>
                   <td class="mono">31.83%</td>
                   <td class="mono">0.303</td>
@@ -440,7 +515,7 @@
                   <td rowspan="2" class="mono">0.6444</td>
                 </tr>
                 <tr class="row-mel">
-                  <td>Melanoma</td>
+                  <td><span class="mel-dot"></span>Melanoma</td>
                   <td class="mono">30.49%</td>
                   <td class="mono">29.41%</td>
                   <td class="mono">0.299</td>
@@ -450,9 +525,9 @@
           </div>
         </div>
 
-        <!-- Tab 2: Weighted vs Macro -->
+        <!-- Tab 2 -->
         <div id="tab-agg" class="tab-panel">
-          <div class="table-wrap card">
+          <div class="table-wrap card glass-card">
             <table>
               <thead>
                 <tr>
@@ -550,9 +625,9 @@
           </div>
         </div>
 
-        <!-- Tab 3: Confusion Matrices -->
+        <!-- Tab 3 -->
         <div id="tab-cm" class="tab-panel">
-          <figure class="card fig-card">
+          <figure class="card glass-card fig-card">
             <img src="assets/confusion_matrices.png" alt="Confusion Matrices for all 5 classifiers" class="zoomable" />
             <figcaption data-i18n="fig.cm">
               Matrici di confusione aggregate sulla 5-Fold Stratified Cross-Validation (2.000 campioni): Decision Tree riduce al minimo i falsi negativi (112 FN), mentre Logistic Regression offre il miglior compromesso complessivo (206 TP, 168 FN, 452 FP).
@@ -560,14 +635,14 @@
           </figure>
         </div>
 
-        <div class="callout-grid">
-          <div class="callout callout-primary">
+        <div class="callout-grid reveal">
+          <div class="callout callout-primary glass-card">
             <h3 data-i18n="clf.take1Title">Miglior Compromesso Globale: Regressione Logistica</h3>
             <p data-i18n="clf.take1Desc">
               Con sole tre feature geometriche (m, I<sub>a</sub>, Asymmetry Index), la curvatura liscia della funzione sigmoide con Weighted Binary Cross-Entropy evita l'overfitting dei modelli ad albero, ottenendo il miglior ROC-AUC (0.7088) e il miglior Macro F1 (0.5953).
             </p>
           </div>
-          <div class="callout callout-secondary">
+          <div class="callout callout-coral glass-card">
             <h3 data-i18n="clf.take2Title">Massima Sensibilità di Screening: Decision Tree</h3>
             <p data-i18n="clf.take2Desc">
               L'Albero Decisionale raggiunge una Recall del 70,03% sui melanomi (solo 112 falsi negativi su 374), risultando il modello più prudente in uno scenario clinico di screening preliminare.
@@ -577,15 +652,15 @@
       </div>
     </section>
 
-    <!-- Code & Citation -->
+    <!-- 05 · Code, Stack & Citation -->
     <section id="code" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <span class="section-kicker" data-i18n="code.kicker">05 · Codice e Riproducibilità</span>
-          <h2 class="section-title" data-i18n="code.title">Struttura del Repository &amp; Citazione</h2>
+          <h2 class="section-title" data-i18n="code.title">Tech Stack, Moduli &amp; Citazione</h2>
         </div>
 
-        <div class="card tech-card">
+        <div class="card glass-card tech-card reveal">
           <h3 data-i18n="code.techTitle">Librerie e Tecnologie Utilizzate</h3>
           <div class="tech-grid">
             <span class="tech-pill"><strong>Python 3.10+</strong> · Core pipeline</span>
@@ -600,7 +675,7 @@
         </div>
 
         <div class="two-col">
-          <div class="card">
+          <div class="card glass-card reveal">
             <h3 data-i18n="code.modulesTitle">Moduli Python Organizzati</h3>
             <ul class="code-list">
               <li><code>src/01_segmentation_grabcut.py</code> — <span data-i18n="code.m1">Segmentazione GrabCut automatica e calcolo Dice Score</span></li>
@@ -611,7 +686,7 @@
             </ul>
           </div>
 
-          <div class="card">
+          <div class="card glass-card reveal">
             <div class="cite-header">
               <h3 data-i18n="code.citeTitle">Cita questo lavoro (BibTeX)</h3>
               <button id="copy-bib" class="btn-small" type="button" data-i18n="code.copyBtn">Copia BibTeX</button>
@@ -626,6 +701,34 @@
   year   = {2026},
   note   = {Relatrice: Dott.ssa Federica Baccini}
 }</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · Author & Contacts -->
+    <section id="author" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker" data-i18n="author.kicker">06 · Autrice &amp; Contatti</span>
+          <h2 class="section-title" data-i18n="author.title">Chi sono &amp; Materiali di Laurea</h2>
+        </div>
+
+        <div class="author-card glass-card reveal">
+          <div class="author-avatar" aria-hidden="true">AD</div>
+          <div class="author-body">
+            <h3>Aurora Di Giovanna</h3>
+            <p class="author-role" data-i18n="author.role">
+              Laureata Triennale in Scienze Matematiche per l'Intelligenza Artificiale (2023–2026) · Sapienza Università di Roma
+            </p>
+            <p class="author-bio" data-i18n="author.bio">
+              Appassionata di Machine Learning, Computer Vision e Intelligenza Artificiale spiegabile applicata alla medicina e all'analisi di immagini biomediche. Questa tesi è stata svolta sotto la supervisione della Dott.ssa Federica Baccini presso la Facoltà di Matematica.
+            </p>
+            <div class="contact-links">
+              <a class="contact-pill" href="https://github.com/Aury15" target="_blank" rel="noopener">GitHub · @Aury15</a>
+              <a class="contact-pill" href="mailto:auroradigiovanna@gmail.com">auroradigiovanna@gmail.com</a>
+              <a class="contact-pill contact-pill-accent" href="https://github.com/Aury15/Segmentazione-di-immagini-e-analisi-geometrica-per-la-classificazione-di-lesioni-cutanee/blob/main/thesis/Tesi_AuroraDiGiovanna.pdf" target="_blank" rel="noopener" data-i18n="hero.ctaPdf">Scarica la Tesi (PDF)</a>
+            </div>
           </div>
         </div>
       </div>
